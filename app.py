@@ -164,204 +164,121 @@ basis_aturan = [
     },
     {
         "id": "R2",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Berbahaya" and f["zona_perairan"] == "Perairan Teluk/Pesisir",
+        "deskripsi": "IF kondisi_cuaca == Berbahaya AND zona == Perairan Teluk/Pesisir THEN Tunda Melaut",
+        "rekomendasi": "Tunda Melaut",
+    },
+    {
+        "id": "R3",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Berbahaya" and f["jenis_armada"] == "Ketinting/Sampan",
+        "deskripsi": "IF kondisi_cuaca == Berbahaya AND armada == Ketinting/Sampan THEN Tunda Melaut",
+        "rekomendasi": "Tunda Melaut",
+    },
+    {
+        "id": "R4",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Berbahaya" and f["jenis_armada"] == "Kapal Motor",
+        "deskripsi": "IF kondisi_cuaca == Berbahaya AND armada == Kapal Motor THEN Tunda Melaut",
+        "rekomendasi": "Tunda Melaut",
+    },
+    {
+        "id": "R5",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Berbahaya" and f["jenis_armada"] == "Kapal >5 GT",
+        "deskripsi": "IF kondisi_cuaca == Berbahaya AND armada == Kapal >5 GT THEN Tunda Melaut",
+        "rekomendasi": "Tunda Melaut",
+    },
+    {
+        "id": "R6",
         "kondisi": lambda f: f["kondisi_cuaca"] == "Berbahaya",
         "deskripsi": "IF kondisi_cuaca == Berbahaya THEN Tunda Melaut",
         "rekomendasi": "Tunda Melaut",
     },
 
     {
-        "id": "R3",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Ketinting/Sampan"
-            and f["zona_perairan"] == "Perairan Lepas"
-        ),
-        "deskripsi": "IF Waspada AND Ketinting/Sampan AND Perairan Lepas THEN Tunda Melaut",
-        "rekomendasi": "Tunda Melaut",
-    },
-    {
-        "id": "R4",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Ketinting/Sampan"
-            and f["waktu_melaut"] == "Malam"
-        ),
-        "deskripsi": "IF Waspada AND Ketinting/Sampan AND Malam THEN Tunda Melaut",
-        "rekomendasi": "Tunda Melaut",
-    },
-    {
-        "id": "R5",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Ketinting/Sampan"
-            and f.get("musim_sultra") == "Peralihan/Puncak Angin"
-        ),
-        "deskripsi": "IF Waspada AND Ketinting/Sampan AND Peralihan/Puncak Angin THEN Tunda Melaut",
-        "rekomendasi": "Tunda Melaut",
-    },
-    {
-        "id": "R6",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Ketinting/Sampan"
-            and f["zona_perairan"] == "Perairan Teluk/Pesisir"
-            and f["waktu_melaut"] in ["Pagi", "Siang"]
-            and f.get("musim_sultra") == "Normal"
-        ),
-        "deskripsi": "IF Waspada AND Ketinting/Sampan AND Teluk/Pesisir AND Pagi/Siang AND Normal THEN Melaut Terbatas",
-        "rekomendasi": "Melaut Terbatas",
-    },
-
-    {
         "id": "R7",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Kapal Motor"
-            and f["zona_perairan"] == "Perairan Lepas"
-            and f.get("musim_sultra") == "Peralihan/Puncak Angin"
-        ),
-        "deskripsi": "IF Waspada AND Kapal Motor AND Perairan Lepas AND Peralihan/Puncak Angin THEN Tunda Melaut",
-        "rekomendasi": "Tunda Melaut",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f["jenis_armada"] == "Ketinting/Sampan" and f["zona_perairan"] == "Perairan Teluk/Pesisir",
+        "deskripsi": "IF Waspada AND Ketinting/Sampan AND Perairan Teluk/Pesisir THEN Melaut Terbatas",
+        "rekomendasi": "Melaut Terbatas",
     },
     {
         "id": "R8",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Kapal Motor"
-            and f["waktu_melaut"] == "Malam"
-            and f.get("musim_sultra") == "Peralihan/Puncak Angin"
-        ),
-        "deskripsi": "IF Waspada AND Kapal Motor AND Malam AND Peralihan/Puncak Angin THEN Tunda Melaut",
-        "rekomendasi": "Tunda Melaut",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f["jenis_armada"] == "Ketinting/Sampan" and f["zona_perairan"] == "Perairan Lepas",
+        "deskripsi": "IF Waspada AND Ketinting/Sampan AND Perairan Lepas THEN Melaut Terbatas",
+        "rekomendasi": "Melaut Terbatas",
     },
     {
         "id": "R9",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Kapal Motor"
-            and f["zona_perairan"] == "Perairan Lepas"
-            and f.get("musim_sultra") == "Normal"
-        ),
-        "deskripsi": "IF Waspada AND Kapal Motor AND Perairan Lepas AND Normal THEN Melaut Terbatas",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f["jenis_armada"] == "Kapal Motor" and f["zona_perairan"] == "Perairan Teluk/Pesisir",
+        "deskripsi": "IF Waspada AND Kapal Motor AND Perairan Teluk/Pesisir THEN Melaut Terbatas",
         "rekomendasi": "Melaut Terbatas",
     },
     {
         "id": "R10",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Kapal Motor"
-            and f["zona_perairan"] == "Perairan Teluk/Pesisir"
-        ),
-        "deskripsi": "IF Waspada AND Kapal Motor AND Perairan Teluk/Pesisir THEN Melaut Terbatas",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f["jenis_armada"] == "Kapal Motor" and f["zona_perairan"] == "Perairan Lepas",
+        "deskripsi": "IF Waspada AND Kapal Motor AND Perairan Lepas THEN Melaut Terbatas",
         "rekomendasi": "Melaut Terbatas",
     },
-
     {
         "id": "R11",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Kapal >5 GT"
-            and f["zona_perairan"] == "Perairan Teluk/Pesisir"
-        ),
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f["jenis_armada"] == "Kapal >5 GT" and f["zona_perairan"] == "Perairan Teluk/Pesisir",
         "deskripsi": "IF Waspada AND Kapal >5 GT AND Perairan Teluk/Pesisir THEN Melaut Terbatas",
         "rekomendasi": "Melaut Terbatas",
     },
     {
         "id": "R12",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Kapal >5 GT"
-            and f["zona_perairan"] == "Perairan Lepas"
-        ),
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f["jenis_armada"] == "Kapal >5 GT" and f["zona_perairan"] == "Perairan Lepas",
         "deskripsi": "IF Waspada AND Kapal >5 GT AND Perairan Lepas THEN Melaut Terbatas",
         "rekomendasi": "Melaut Terbatas",
     },
-
     {
         "id": "R13",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Aman"
-            and f["jenis_armada"] == "Ketinting/Sampan"
-            and f["zona_perairan"] == "Perairan Lepas"
-        ),
-        "deskripsi": "IF Aman AND Ketinting/Sampan AND Perairan Lepas THEN Melaut Terbatas",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f.get("musim_sultra") == "Peralihan/Puncak Angin",
+        "deskripsi": "IF Waspada AND musim == Peralihan/Puncak Angin THEN Melaut Terbatas",
         "rekomendasi": "Melaut Terbatas",
     },
     {
         "id": "R14",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Aman"
-            and f["jenis_armada"] == "Ketinting/Sampan"
-            and f["waktu_melaut"] == "Malam"
-        ),
-        "deskripsi": "IF Aman AND Ketinting/Sampan AND Malam THEN Melaut Terbatas",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada",
+        "deskripsi": "IF kondisi_cuaca == Waspada THEN Melaut Terbatas",
         "rekomendasi": "Melaut Terbatas",
-    },
-    {
-        "id": "R15",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Aman"
-            and f["jenis_armada"] == "Ketinting/Sampan"
-            and f["zona_perairan"] == "Perairan Teluk/Pesisir"
-            and f["waktu_melaut"] in ["Pagi", "Siang"]
-        ),
-        "deskripsi": "IF Aman AND Ketinting/Sampan AND Teluk/Pesisir AND Pagi/Siang THEN Aman Melaut",
-        "rekomendasi": "Aman Melaut",
     },
 
     {
+        "id": "R15",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Aman" and f["jenis_armada"] == "Ketinting/Sampan" and f["zona_perairan"] == "Perairan Teluk/Pesisir",
+        "deskripsi": "IF Aman AND Ketinting/Sampan AND Perairan Teluk/Pesisir THEN Aman Melaut",
+        "rekomendasi": "Aman Melaut",
+    },
+    {
         "id": "R16",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Aman"
-            and f["jenis_armada"] == "Kapal Motor"
-            and f["zona_perairan"] == "Perairan Teluk/Pesisir"
-        ),
-        "deskripsi": "IF Aman AND Kapal Motor AND Perairan Teluk/Pesisir THEN Aman Melaut",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Aman" and f["jenis_armada"] == "Ketinting/Sampan" and f["zona_perairan"] == "Perairan Lepas",
+        "deskripsi": "IF Aman AND Ketinting/Sampan AND Perairan Lepas THEN Aman Melaut",
         "rekomendasi": "Aman Melaut",
     },
     {
         "id": "R17",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Aman"
-            and f["jenis_armada"] == "Kapal Motor"
-            and f["zona_perairan"] == "Perairan Lepas"
-            and f.get("musim_sultra") == "Normal"
-        ),
-        "deskripsi": "IF Aman AND Kapal Motor AND Perairan Lepas AND Normal THEN Aman Melaut",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Aman" and f["jenis_armada"] == "Kapal Motor" and f["zona_perairan"] == "Perairan Teluk/Pesisir",
+        "deskripsi": "IF Aman AND Kapal Motor AND Perairan Teluk/Pesisir THEN Aman Melaut",
         "rekomendasi": "Aman Melaut",
     },
     {
         "id": "R18",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Aman"
-            and f["jenis_armada"] == "Kapal >5 GT"
-            and f["zona_perairan"] == "Perairan Teluk/Pesisir"
-        ),
-        "deskripsi": "IF Aman AND Kapal >5 GT AND Perairan Teluk/Pesisir THEN Aman Melaut",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Aman" and f["jenis_armada"] == "Kapal Motor" and f["zona_perairan"] == "Perairan Lepas",
+        "deskripsi": "IF Aman AND Kapal Motor AND Perairan Lepas THEN Aman Melaut",
         "rekomendasi": "Aman Melaut",
     },
     {
         "id": "R19",
-        "kondisi": lambda f: (
-            f["kondisi_cuaca"] == "Aman"
-            and f["jenis_armada"] == "Kapal >5 GT"
-            and f["zona_perairan"] == "Perairan Lepas"
-        ),
-        "deskripsi": "IF Aman AND Kapal >5 GT AND Perairan Lepas THEN Aman Melaut",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Aman" and f["jenis_armada"] == "Kapal >5 GT",
+        "deskripsi": "IF Aman AND Kapal >5 GT THEN Aman Melaut",
         "rekomendasi": "Aman Melaut",
     },
     {
         "id": "R20",
-        "kondisi": lambda f: (
-            f.get("wilayah_sultra") == "Antarpulau/Kepulauan Sultra"
-            and f["kondisi_cuaca"] == "Waspada"
-            and f["jenis_armada"] == "Ketinting/Sampan"
-        ),
-        "deskripsi": "IF wilayah == Antarpulau/Kepulauan Sultra AND Waspada AND Ketinting/Sampan THEN Tunda Melaut",
-        "rekomendasi": "Tunda Melaut",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Aman",
+        "deskripsi": "IF kondisi_cuaca == Aman THEN Aman Melaut",
+        "rekomendasi": "Aman Melaut",
     },
 ]
-
 
 def forward_chaining_rekomendasi(fakta_awal, aturan_list=basis_aturan):
     fakta = dict(fakta_awal)
