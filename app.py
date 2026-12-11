@@ -195,15 +195,15 @@ basis_aturan = [
 
     {
         "id": "R7",
-        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f["jenis_armada"] == "Ketinting/Sampan" and f["zona_perairan"] == "Perairan Teluk/Pesisir",
-        "deskripsi": "IF Waspada AND Ketinting/Sampan AND Perairan Teluk/Pesisir THEN Melaut Terbatas",
-        "rekomendasi": "Melaut Terbatas",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f["jenis_armada"] == "Ketinting/Sampan",
+        "deskripsi": "IF Waspada AND armada == Ketinting/Sampan THEN Tunda Melaut",
+        "rekomendasi": "Tunda Melaut",
     },
     {
         "id": "R8",
         "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f["jenis_armada"] == "Ketinting/Sampan" and f["zona_perairan"] == "Perairan Lepas",
-        "deskripsi": "IF Waspada AND Ketinting/Sampan AND Perairan Lepas THEN Melaut Terbatas",
-        "rekomendasi": "Melaut Terbatas",
+        "deskripsi": "IF Waspada AND Ketinting/Sampan AND Perairan Lepas THEN Tunda Melaut",
+        "rekomendasi": "Tunda Melaut",
     },
     {
         "id": "R9",
@@ -231,9 +231,9 @@ basis_aturan = [
     },
     {
         "id": "R13",
-        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f.get("musim_sultra") == "Peralihan/Puncak Angin",
-        "deskripsi": "IF Waspada AND musim == Peralihan/Puncak Angin THEN Melaut Terbatas",
-        "rekomendasi": "Melaut Terbatas",
+        "kondisi": lambda f: f["kondisi_cuaca"] == "Waspada" and f["jenis_armada"] == "Ketinting/Sampan" and f.get("musim_sultra") == "Peralihan/Puncak Angin",
+        "deskripsi": "IF Waspada AND Ketinting/Sampan AND musim == Peralihan/Puncak Angin THEN Tunda Melaut",
+        "rekomendasi": "Tunda Melaut",
     },
     {
         "id": "R14",
