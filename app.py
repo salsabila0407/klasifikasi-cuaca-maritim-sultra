@@ -67,6 +67,17 @@ st.markdown(
         color: #1e293b;
         line-height: 1.45;
       }
+      button[kind="primary"] {
+        background-color: #0284c7 !important;
+        border-color: #0284c7 !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+      }
+      button[kind="primary"]:hover {
+        background-color: #0369a1 !important;
+        border-color: #0369a1 !important;
+        color: #ffffff !important;
+      }
     </style>
     """,
     unsafe_allow_html=True,
