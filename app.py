@@ -95,6 +95,10 @@ fitur_terpilih = [
     "selisih_suhu_air_udara",
 ]
 
+FITUR_SVM = [
+    f for f in fitur_terpilih if f not in ["latitude", "longitude", "records"]
+]
+
 label_balik = {0: "Aman", 1: "Waspada", 2: "Berbahaya"}
 label_ke_kode = {"Aman": 0, "Waspada": 1, "Berbahaya": 2}
 
@@ -311,13 +315,13 @@ def tentukan_konteks_sultra_input(zona, angin, gelombang, waktu):
 def muat_model_dan_scaler():
     if (
         os.path.exists("model_lgbm.joblib")
-        and os.path.exists("model_svm.joblib")
-        and os.path.exists("scaler.joblib")
+        and os.path.exists("svm2.joblib")
+        and os.path.exists("scaler_svm.joblib")
     ):
         return (
             joblib.load("model_lgbm.joblib"),
-            joblib.load("model_svm.joblib"),
-            joblib.load("scaler.joblib"),
+            joblib.load("svm2.joblib"),
+            joblib.load("scaler_svm.joblib"),
         )
 
     jalur_data = None
@@ -356,16 +360,16 @@ def muat_model_dan_scaler():
         return None, None, None
 
     X = df[fitur_terpilih].copy()
-    scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X)
+    scaler_svm = StandardScaler()
+    X_svm_scaled = scaler_svm.fit_transform(X[FITUR_SVM])
 
     model_lgbm = lgb.LGBMClassifier(random_state=42, verbose=-1)
     model_lgbm.fit(X, y)
 
-    model_svm = SVC(kernel="rbf", random_state=42)
-    model_svm.fit(X_scaled, y)
+    svm2 = SVC(kernel="rbf", class_weight="balanced", random_state=42)
+    svm2.fit(X_svm_scaled, y)
 
-    return model_lgbm, model_svm, scaler
+    return model_lgbm, svm2, scaler_svm
 
 
 def jalankan_sistem_lengkap(
@@ -385,7 +389,7 @@ def jalankan_sistem_lengkap(
     model_pilihan="LightGBM",
     model_lgbm=None,
     model_svm=None,
-    scaler=None,
+    scaler_svm=None,
 ):
     selisih_suhu = float(avg_water_temp) - float(avg_air_temp)
 
@@ -401,9 +405,9 @@ def jalankan_sistem_lengkap(
         "selisih_suhu_air_udara": selisih_suhu,
     }])[fitur_terpilih]
 
-    if model_lgbm is not None and model_svm is not None and scaler is not None:
-        if model_pilihan == "SVM":
-            input_svm = scaler.transform(input_df)
+    if model_lgbm is not None and model_svm is not None and scaler_svm is not None:
+        if model_pilihan in ["SVM", "SVM (Perbaikan)"]:
+            input_svm = scaler_svm.transform(input_df[FITUR_SVM])
             kode_pred = int(model_svm.predict(input_svm)[0])
         else:
             kode_pred = int(model_lgbm.predict(input_df)[0])
@@ -486,7 +490,7 @@ st.markdown(
     """
     <div class="t10-header">
       <div class="t10-judul">Klasifikasi Cuaca Maritim &amp; Rekomendasi Melaut</div>
-      <div class="t10-sub">LightGBM &amp; SVM &bull; Forward Chaining &bull; Sulawesi Tenggara</div>
+      <div class="t10-sub">LightGBM &amp; SVM (Perbaikan) &bull; Forward Chaining &bull; Sulawesi Tenggara</div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -506,7 +510,7 @@ st.selectbox(
 
 c1, c2, c3 = st.columns(3)
 with c1:
-    model_pilihan = st.selectbox("Model:", ["LightGBM", "SVM"], index=0)
+    model_pilihan = st.selectbox("Model:", ["LightGBM", "SVM (Perbaikan)"], index=0)
     records = st.number_input("Records:", step=1, key="rec_val")
     temp_anom = st.number_input("Temp Anom:", step=0.1, format="%.2f", key="anom_val")
     armada = st.selectbox("Armada:", ["Ketinting/Sampan", "Kapal Motor", "Kapal >5 GT"], key="armada_val")
@@ -523,7 +527,7 @@ with c3:
     wave = st.number_input("Wave (m):", step=0.05, format="%.2f", key="wave_val")
     waktu = st.selectbox("Waktu:", ["Pagi", "Siang", "Malam"], key="waktu_val")
 
-model_lgbm, model_svm, scaler = muat_model_dan_scaler()
+model_lgbm, model_svm, scaler_svm = muat_model_dan_scaler()
 
 if st.button("Jalankan Rekomendasi", type="primary"):
     wilayah_s, musim_s = tentukan_konteks_sultra_input(zona, max_wind, wave, waktu)
@@ -544,7 +548,7 @@ if st.button("Jalankan Rekomendasi", type="primary"):
         model_pilihan=model_pilihan,
         model_lgbm=model_lgbm,
         model_svm=model_svm,
-        scaler=scaler,
+        scaler_svm=scaler_svm,
     )
 
     kondisi = res["kondisi_cuaca_prediksi"]
