@@ -25,3 +25,4 @@ Hasil status cuaca dari model klasifikasi dipadukan dengan konteks operasional d
 
 ## Catatan Penggunaan
 - Sistem ini dirancang sebagai alat bantu informasi dan simulasi rekomendasi melaut; keputusan akhir di lapangan tetap perlu menyesuaikan kondisi aktual setempat serta informasi resmi instansi maritim/meteorologi.
+- Alat bantu kecerdasan buatan (AI) dimanfaatkan untuk membantu penulisan kode program dan , sementara pengolahan data, pengujian model, dan peninjauan akhir dilakukan oleh pengembang.
