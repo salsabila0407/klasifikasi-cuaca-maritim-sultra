@@ -406,7 +406,7 @@ def jalankan_sistem_lengkap(
     }])[fitur_terpilih]
 
     if model_lgbm is not None and model_svm is not None and scaler_svm is not None:
-        if model_pilihan in ["SVM", "SVM (Perbaikan)"]:
+        if model_pilihan == "SVM":
             input_svm = scaler_svm.transform(input_df[FITUR_SVM])
             kode_pred = int(model_svm.predict(input_svm)[0])
         else:
@@ -490,7 +490,7 @@ st.markdown(
     """
     <div class="t10-header">
       <div class="t10-judul">Klasifikasi Cuaca Maritim &amp; Rekomendasi Melaut</div>
-      <div class="t10-sub">LightGBM &amp; SVM (Perbaikan) &bull; Forward Chaining &bull; Sulawesi Tenggara</div>
+      <div class="t10-sub">LightGBM &amp; SVM &bull; Forward Chaining &bull; Sulawesi Tenggara</div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -510,7 +510,7 @@ st.selectbox(
 
 c1, c2, c3 = st.columns(3)
 with c1:
-    model_pilihan = st.selectbox("Model:", ["LightGBM", "SVM (Perbaikan)"], index=0)
+    model_pilihan = st.selectbox("Model:", ["LightGBM", "SVM"], index=0)
     records = st.number_input("Records:", step=1, key="rec_val")
     temp_anom = st.number_input("Temp Anom:", step=0.1, format="%.2f", key="anom_val")
     armada = st.selectbox("Armada:", ["Ketinting/Sampan", "Kapal Motor", "Kapal >5 GT"], key="armada_val")
